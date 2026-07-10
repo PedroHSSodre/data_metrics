@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: metrics_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_password
+      POSTGRES_DB: data_metrics_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - metrics_network
+  redis:
+    image: redis:7-alpine
+    container_name: metrics_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - metrics_network
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: metrics_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=development
+      - PORT=8080
+      - DATABASE_URL=postgres://admin:secret_password@postgres:5432/data_metrics_db
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - metrics_network
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: metrics_frontend
+  #   ports:
+  #     - "5173:5173" # Porta padrão do Vite
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - metrics_network
+
+volumes:
+  postgres_data:
+
+networks:
+  metrics_network:
+    driver: bridge
