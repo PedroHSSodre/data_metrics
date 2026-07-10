@@ -1,4 +1,4 @@
-# My Data Metrics
+# Data Metrics
 
 Projeto com backend em Node.js/Fastify, PostgreSQL e Redis, orquestrado com Docker Compose.
 
