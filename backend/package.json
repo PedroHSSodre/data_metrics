@@ -20,6 +20,7 @@
     "drizzle-orm": "^1.0.0-rc.4",
     "fastify": "^5.10.0",
     "pg": "^8.22.0",
+    "redis": "^6.1.0",
     "uuidv7": "^1.2.1"
   },
   "devDependencies": {

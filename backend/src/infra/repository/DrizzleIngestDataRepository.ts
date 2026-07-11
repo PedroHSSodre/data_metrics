@@ -16,6 +16,18 @@ export class DrizzleIngestDataRepository implements IngestDataRepository {
         return created;
     }
 
+    async saveMany(data: CreateIngestData[]): Promise<IngestData[]> {
+        if (data.length === 0) {
+            return [];
+        }
+
+        const created = await this.db.insert(ingestedData).values(data).returning();
+        if (created.length !== data.length) {
+            throw new PersistenceError("failed to create ingest data batch");
+        }
+        return created;
+    }
+
     async findAll(): Promise<IngestData[]> {
         return await this.db.select().from(ingestedData); 
     }

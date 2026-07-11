@@ -36,17 +36,17 @@ async function shootTraffic() {
     const logPayload = generateRandomLog();
 
     try {
-        await axios.post(API_URL, logPayload, { timeout: 2000 });
+        const response =await axios.post(API_URL, logPayload, { timeout: 2000 });
         
         const color = logPayload.level === 'error' ? '\x1b[31m' : '\x1b[32m';
-        console.log(`${color}[SENT] ${logPayload.serviceId} - ${logPayload.level}\x1b[0m`);
+        console.log(`${color}[SENT] ${logPayload.serviceId} - ${logPayload.level} - ${response.status} - ${response.data.queueId}\x1b[0m`);
         
     } catch (error) {
-        console.log(`\x1b[33m[FAILED] API is down or overloaded: ${error.message}\x1b[0m`);
+        console.log(`\x1b[33m[FAILED] API is down or overloaded: ${error.message} - ${logPayload.serviceId} - ${logPayload.level}\x1b[0m`);
     }
 }
 
-const REQUESTS_PER_SECOND = 50; 
+const REQUESTS_PER_SECOND = 200; 
 const INTERVAL_MS = 1000 / REQUESTS_PER_SECOND;
 
 console.log(`🚀 Iniciando gerador de carga: ${REQUESTS_PER_SECOND} requisições por segundo...`);

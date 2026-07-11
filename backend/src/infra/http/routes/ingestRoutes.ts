@@ -21,18 +21,18 @@ export function registerIngestRoutes(
         },
       },
       response: {
-        201: {
+        202: {
           type: "object",
           properties: {
             status: { type: "string" },
-            id: { type: "string" },
+            queueId: { type: "string" },
           },
         },
       },
     },
     handler: async (request, reply) => {
       const response = await ingestController.ingest(request.body);
-      return reply.code(201).send(response);
+      return reply.code(202).send(response);
     },
   });
 }

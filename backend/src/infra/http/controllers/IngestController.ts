@@ -1,13 +1,13 @@
-import { SaveData, type SaveDataInput } from "../../../application/usecases/saveData";
+import { EnqueueIngestData, type EnqueueIngestDataInput } from "../../../application/usecases/enqueueIngestData";
 
-export type IngestBody = SaveDataInput;
+export type IngestBody = EnqueueIngestDataInput;
 
 export class IngestController {
-  constructor(private readonly saveData: SaveData) {}
+  constructor(private readonly enqueueIngestData: EnqueueIngestData) {}
 
-  async ingest(body: IngestBody): Promise<{ status: string; id: string }> {
-    const output = await this.saveData.execute(body);
+  async ingest(body: IngestBody): Promise<{ status: string; queueId: string }> {
+    const output = await this.enqueueIngestData.execute(body);
 
-    return { status: "success", id: output.id };
+    return { status: "accepted", queueId: output.queueId };
   }
 }
