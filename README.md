@@ -38,12 +38,32 @@ Nesse modo, alteracoes em `backend/src` sao refletidas automaticamente no contai
 
 Com a stack em execucao:
 
-- `GET http://localhost:8080/ping`
+- `POST http://localhost:8080/api/ingest`
 
 Exemplo com curl:
 
 ```bash
-curl http://localhost:8080/ping
+curl -X POST http://localhost:8080/api/ingest \
+  -H "Content-Type: application/json" \
+  -d '{
+    "serviceId": "checkout-api",
+    "level": "info",
+    "message": "Operation completed successfully",
+    "timestamp": "2026-07-11T03:00:00.000Z",
+    "metadata": {
+      "responseTimeMs": 120,
+      "region": "br-sul"
+    }
+  }'
+```
+
+Resposta esperada (201):
+
+```json
+{
+  "status": "success",
+  "id": "0197f7c9-5f29-7f50-bf91-b3dbccb7db85"
+}
 ```
 
 ## Comandos uteis

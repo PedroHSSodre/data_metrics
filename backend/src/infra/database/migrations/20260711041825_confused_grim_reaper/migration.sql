@@ -1,0 +1,2 @@
+CREATE TYPE "ingest_level" AS ENUM('info', 'warn', 'error', 'critical');--> statement-breakpoint
+ALTER TABLE "ingested_data" ALTER COLUMN "level" SET DATA TYPE "ingest_level" USING "level"::"ingest_level";

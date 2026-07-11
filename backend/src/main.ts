@@ -1,15 +1,15 @@
-import fastify from 'fastify'
+import "dotenv/config";
+import { createServer } from "./infra/http/createServer";
 
-const server = fastify()
+const server = createServer();
 
-server.get('/ping', async (request, reply) => {
-  return 'Hello World'
-})
-
-server.listen({ host: '0.0.0.0', port: Number(process.env.PORT ?? 8080) }, (err, address) => {
-  if (err) {
-    console.error(err)
-    process.exit(1)
+server.listen(
+  { host: "0.0.0.0", port: Number(process.env.PORT ?? 8080) },
+  (err, address) => {
+    if (err) {
+      console.error(err);
+      process.exit(1);
+    }
+    console.log(`Server listening at ${address}`);
   }
-  console.log(`Server listening at ${address}`)
-})
+);

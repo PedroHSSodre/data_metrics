@@ -1,0 +1,1 @@
+ALTER TABLE "ingested_data" ALTER COLUMN "metadata" SET DEFAULT '{}';
